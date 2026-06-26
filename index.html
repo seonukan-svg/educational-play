@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>즐거운 학습 놀이</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 모바일 세로모드 설정 */
+        body {
+            font-family: 'Jua', sans-serif;
+            background-color: #f0f8ff; 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px; 
+            min-height: 100vh;
+            background-color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            overflow-x: hidden;
+            
+            /* 화면 중앙 배치 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;     
+        }
+
+        /* 제목 스타일 */
+        h1 {
+            text-align: center;
+            color: #ff6b81;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 0px #ffeaa7;
+            margin-bottom: 30px;
+            margin-top: 0;
+        }
+
+        /* 카드 그리드 배치 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2열 배치 */
+            gap: 15px;
+            width: 100%;
+            max-width: 400px; 
+        }
+
+        /* 개별 카드 디자인 */
+        .card {
+            text-decoration: none;
+            color: #2d3436;
+            border-radius: 25px;
+            padding: 25px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 누를 때/마우스 올릴 때 효과 */
+        .card:hover, .card:active {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 아이콘 및 텍스트 */
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
+        }
+
+        /* 등장 애니메이션 (귀엽게 통통 튀는 효과) */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animated-card {
+            animation: popIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <h1>✨ 즐거운 학습 놀이 ✨</h1>
+        <div class="card-grid" id="cardContainer">
+            </div>
+    </div>
+
+    <script>
+        // 💡 5번째 PDF 뷰어 카드가 추가되었습니다!
+        const cardData = [
+            { 
+                name: "도트 카드", 
+                url: "https://number-dot-card.netlify.app/", 
+                icon: "🎲", 
+                color: "#ffcccc" // 파스텔 레드
+            },
+            { 
+                name: "영어 카드", 
+                url: "https://english-practice-cards.netlify.app/", 
+                icon: "🔤", 
+                color: "#cce5ff" // 파스텔 블루
+            },
+            { 
+                name: "한자 카드", 
+                url: "https://chinese-character-card.netlify.app/", 
+                icon: "📜", 
+                color: "#fff0b3" // 파스텔 옐로우
+            },
+            { 
+                name: "과학 퀴즈", 
+                url: "https://little-science.netlify.app/", 
+                icon: "🔭", 
+                color: "#ccffcc" // 파스텔 그린
+            },
+            { 
+                name: "PDF 뷰어", 
+                url: "https://kumon-viewer.netlify.app/", 
+                icon: "📖", 
+                color: "#e6ccff" // 파스텔 퍼플
+            }
+        ];
+
+        // 카드를 화면에 그려주는 함수
+        function renderCards() {
+            const container = document.getElementById('cardContainer');
+            
+            cardData.forEach((card, index) => {
+                const cardElement = document.createElement('a');
+                cardElement.href = card.url;
+                cardElement.className = 'card animated-card';
+                cardElement.style.backgroundColor = card.color;
+                cardElement.style.animationDelay = `${index * 0.1}s`;
+
+                cardElement.innerHTML = `
+                    <div class="card-icon">${card.icon}</div>
+                    <div class="card-title">${card.name}</div>
+                `;
+
+                container.appendChild(cardElement);
+            });
+        }
+
+        // 페이지 로딩 완료 시 카드 렌더링 실행
+        window.onload = renderCards;
+    </script>
+
+</body>
+</html>
